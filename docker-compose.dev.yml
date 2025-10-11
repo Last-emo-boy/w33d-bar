@@ -1,0 +1,54 @@
+version: '3.8'
+
+# 开发环境配置 - 支持热重载
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      target: base  # 使用 base 阶段
+    container_name: w33d-bar-backend-dev
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_PATH=/app/database/bar.db
+    volumes:
+      # 挂载源代码实现热重载
+      - ./backend:/app
+      - /app/node_modules
+      - db-data:/app/database
+    networks:
+      - w33d-bar-network
+    command: npm run dev  # 使用开发命令
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      target: builder  # 使用构建阶段
+    container_name: w33d-bar-frontend-dev
+    restart: unless-stopped
+    ports:
+      - "5173:5173"  # Vite 默认端口
+    environment:
+      - NODE_ENV=development
+    volumes:
+      # 挂载源代码实现热重载
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - w33d-bar-network
+    command: npm run dev -- --host 0.0.0.0
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
+    driver: local
+
+networks:
+  w33d-bar-network:
+    driver: bridge
