@@ -45,7 +45,7 @@ function initDatabase() {
  */
 function isDatabaseInitialized() {
   try {
-    const result = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='products'").get();
+    const result = db.prepare('SELECT name FROM sqlite_master WHERE type=\'table\' AND name=\'products\'').get();
     return !!result;
   } catch (error) {
     return false;
