@@ -153,7 +153,7 @@ docker-compose -f docker-compose.dev.yml up
 
 ## 📄 许可证
 
-[MIT License](./LICENSE)
+[MITNC-1.0](./LICENSE)
 
 ## 📞 联系方式
 
